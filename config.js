@@ -1,11 +1,9 @@
-/* EDIT THESE VALUES BEFORE PUBLISHING. No personal data is collected. */
+/* Executor release settings. */
 window.EXECUTOR_CONFIG = {
-  // Put the final Blender file in downloads/Executor.blend, then set downloadUrl below.
-  // Or use a direct HTTPS URL that returns Content-Disposition: attachment.
-  downloadUrl: "",
-  downloadFilename: "Executor.blend",
-  packageSize: "",
+  downloadUrl: "https://github.com/goodgremlinmedia-png/Executor/releases/download/Download/SSD_Release.zip",
+  downloadFilename: "SSD_Release.zip",
+  packageSize: "299 MB",
   blenderVersion: "",
-  // Example: https://buymeacoffee.com/YOUR_USERNAME
-  coffeeUrl: ""
+  coffeeUrl: "",
+  releaseApi: "https://api.github.com/repos/goodgremlinmedia-png/Executor/releases/tags/Download"
 };
