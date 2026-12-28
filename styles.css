@@ -32,3 +32,30 @@
 }
 @media (min-width:761px) and (pointer:coarse){.orbit-stage{top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px)}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce), (pointer:coarse) and (prefers-reduced-motion:reduce){.orbit-section{height:auto}.orbit-stage{position:relative;top:0}.scroll-hint{visibility:hidden}}
+
+/* Mobile v4: no sticky hero, no full-screen compositing or scroll spacer.
+   The page is normal document flow, even when every script is disabled. */
+#mobileShipNext,.mobile-orbit-controls{display:none}
+@media (max-width:760px), (pointer:coarse){
+ html,body{scroll-behavior:auto;scroll-padding-top:12px}
+ .header{position:relative;top:auto;z-index:2}
+ .orbit-section{height:auto!important;min-height:0!important;position:relative;overflow:visible;}
+ .orbit-stage{position:relative!important;top:auto!important;height:auto!important;min-height:0!important;overflow:visible!important;isolation:auto;display:block;padding:18px var(--gutter) 22px;background:#090a0c url('assets/mobile-stars.svg') repeat;}
+ .hero-title{margin-top:18px}
+ .ship-viewport{position:relative;display:block;flex:none;width:100%;height:clamp(280px,48vh,500px);height:clamp(280px,48svh,500px);margin:8px auto;overflow:hidden;}
+ #shipViewport #mobileShip,#shipViewport #mobileShipNext{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain;transform:none!important;filter:none!important;visibility:visible!important;}
+ #shipViewport #mobileShipNext{visibility:hidden!important}
+ #shipViewport #mobileShip.is-buffer{visibility:hidden!important}
+ #shipViewport #mobileShipNext.is-current{visibility:visible!important}
+ #shipViewport #mobileShipNext:not([src]){visibility:hidden!important}
+ .mobile-orbit-controls:not([hidden]){display:block;padding:12px 0 10px;position:relative;}
+ .mobile-orbit-controls label{display:flex;justify-content:space-between;color:var(--yellow);font:10px var(--mono);letter-spacing:.1em;}
+ .mobile-orbit-controls input{display:block;width:100%;height:30px;margin:5px 0;accent-color:var(--yellow);touch-action:pan-x;}
+ .mobile-orbit-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;font:10px var(--mono);color:var(--muted);}
+ .mobile-orbit-actions button{border:1px solid var(--line);background:#101216;color:var(--muted);padding:7px 9px;font:inherit;}
+ .mobile-orbit-actions a{color:var(--yellow);padding:7px 0;}
+ .orbit-bottom{display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:auto;}
+ .orbit-bottom .scroll-hint,.hero-skip{display:none!important;}
+ main>.stats,main>.section,.footer{position:static!important;z-index:auto!important;opacity:1!important;visibility:visible!important;contain:none!important;transform:none!important;}
+ .stats{display:grid!important;}
+}

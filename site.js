@@ -7,8 +7,8 @@ const gallery = [
 const grid=$('#galleryGrid');
 if(grid){
  let selected='all', current=0, lastFocus=null;
- gallery.forEach(([slug,title,category,subtitle],i)=>{
-  const btn=document.createElement('button');btn.className='gallery-item';btn.dataset.category=category;btn.dataset.index=i;btn.setAttribute('aria-label','View '+title+' at full resolution');btn.innerHTML=`<figure><img src="assets/thumbs/${slug}.webp" alt="${title} render of the Executor" loading="lazy" decoding="async" width="1200" height="633"></figure><div class="gallery-meta"><div><strong>${title}</strong><small>${subtitle}</small></div><span aria-hidden="true">↗</span></div>`;btn.addEventListener('click',()=>{lastFocus=btn;current=i;show();if(!dialog.open){dialog.showModal();document.body.style.overflow='hidden';$('#lightboxClose').focus()}});grid.append(btn);
+ $$('.gallery-item',grid).forEach((btn,i)=>{
+  btn.addEventListener('click',e=>{if(typeof dialog.showModal!=='function')return;e.preventDefault();lastFocus=btn;current=i;show();if(!dialog.open){dialog.showModal();document.body.style.overflow='hidden';$('#lightboxClose').focus()}});
  });
  const dialog=$('#lightbox');const indices=()=>gallery.map((g,i)=>i).filter(i=>selected==='all'||gallery[i][2]===selected);
  function show(){const [slug,title]=gallery[current];const list=indices();$('#lightboxTitle').textContent=title;$('#lightboxCount').textContent=`RENDER ${String(list.indexOf(current)+1).padStart(2,'0')} / ${String(list.length).padStart(2,'0')}`;const im=$('#lightboxImg');im.src=`assets/gallery/${slug}.webp`;im.alt=`${title} — Executor project render`;$('#lightboxFull').href=im.src;}
@@ -39,23 +39,3 @@ if(section&&canvas&&!mobileOrbit){
  }
 }
 
-// Mobile: no canvas, no rotating compositor layer, no full-sequence preload.
-// Keep the last successfully loaded image visible while fetching the next one.
-if(section&&mobileOrbit){
- const stage=$('.orbit-stage'), header=$('.header'), viewport=$('#shipViewport');
- let visible=$('#mobileShip'), displayed=0, target=0, busy=false, scheduled=false, active=true;
- const count=240, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const path=i=>`assets/mobile-frames/${String(i+1).padStart(4,'0')}.webp`;
- const labels=i=>{ $('#frameNumber').textContent=String(i+1).padStart(3,'0'); $('#angle').textContent=(i/count*360).toFixed(1).padStart(5,'0')+'°'; $('#orbitProgress').style.width=(i/(count-1)*100)+'%'; };
- let failed=-1;
- function next(){
-  if(busy||!active||reduced||target===displayed||target===failed)return;
-  // Skip stale intermediate frames during fast swipes. Never queue 240 images.
-  const index=target; busy=true;const candidate=new Image();candidate.id='mobileShip';candidate.alt=visible.alt;candidate.width=338;candidate.height=960;candidate.decoding='async';
-  candidate.onload=()=>{busy=false;if(active){visible.replaceWith(candidate);visible=candidate;displayed=index;labels(index)}next()};
-  candidate.onerror=()=>{busy=false;failed=index;next()};candidate.src=path(index);
- }
- function measure(){scheduled=false;const r=section.getBoundingClientRect();const h=header.offsetHeight;const travel=Math.max(1,section.offsetHeight-stage.offsetHeight);active=r.bottom>h&&r.top<innerHeight;target=Math.max(0,Math.min(count-1,Math.round((h-r.top)/travel*(count-1))));if(target!==failed)failed=-1;next()}
- function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(measure)}}
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});addEventListener('pageshow',queue);document.addEventListener('visibilitychange',queue);queue();
-}
