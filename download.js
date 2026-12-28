@@ -2,7 +2,6 @@
 const cfg=window.EXECUTOR_CONFIG||{};const el=id=>document.getElementById(id);
 let state=0;
 if(cfg.packageSize)el('packageSize').textContent=cfg.packageSize;if(cfg.blenderVersion)el('blenderVersion').textContent=cfg.blenderVersion;if(cfg.downloadUrl)el('releaseStatus').textContent='AVAILABLE / FREE DOWNLOAD';
-if(cfg.coffeeUrl){const a=el('coffeeButton');a.href=cfg.coffeeUrl;a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('aria-disabled');el('coffeeStatus').hidden=true;}
 el('ackButton').addEventListener('click',()=>{el('ackButton').hidden=true;el('downloadControls').hidden=false;el('downloadButton').focus();state=1;});
 const reveal=()=>{el('jokeInput').value='';el('emailJoke').remove();el('jokeReveal').hidden=false;el('noEmail').hidden=false;el('downloadButton').innerHTML='Actual download button <span>↓</span>';state=3;el('downloadButton').focus()};
 el('jokeInput').addEventListener('input',e=>{if(e.target.value.length>=3)reveal()});
