@@ -4,6 +4,6 @@ window.EXECUTOR_CONFIG = {
   downloadFilename: "SSD_Release.zip",
   packageSize: "299 MB",
   blenderVersion: "",
-  coffeeUrl: "",
+  coffeeUrl: "https://buymeacoffee.com/ssd3d",
   releaseApi: "https://api.github.com/repos/goodgremlinmedia-png/Executor/releases/tags/Download"
 };

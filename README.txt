@@ -1,26 +1,20 @@
 EXECUTOR — ANATOMY OF A DREADNOUGHT
-Static website / December 2026
-
-PREVIEW
-Extract the entire ZIP into a folder. Open index.html in a browser, or serve the folder with any static web server (e.g. python -m http.server 8000, then visit http://localhost:8000). All assets are local; no CDN or third-party scripts.
+Complete website / release 6 — final polish
 
 PUBLISH
-Upload all files and folders to your static web host, preserving the structure. index.html is the landing page and download.html is the dedicated release page.
+1. In GitHub Desktop, Fetch origin and Pull origin if available (preserves your GitHub-generated CNAME custom domain file).
+2. Extract this ZIP into G:\Blender\Executor\Executor, replacing existing files. Do not delete the existing folder, .git, or CNAME. The package intentionally excludes CNAME and .git.
+3. Review changes, commit to main, and Push origin. Check the GitHub Pages deployment in Actions.
+4. Test https://ssd3d.net/ after DNS and HTTPS setup, or your existing GitHub Pages URL.
 
-CONNECT THE DOWNLOAD
-Edit config.js. Set downloadUrl to downloads/Executor.blend after placing the real release file in the downloads folder, or a direct downloadable HTTPS URL. Set downloadFilename, packageSize, and the confirmed compatible blenderVersion. The actual .blend was not supplied in Releases.zip, so the site does not pretend to download a model. A direct external URL must serve the file as an attachment for consistent immediate downloads. Use a storage provider/CDN that permits large files if necessary.
+CONFIGURATION
+config.js points to SSD_Release.zip (GitHub release tag Download), the public release API and https://buymeacoffee.com/ssd3d. The 299 MB Blender ZIP remains hosted separately as a GitHub release asset; it is not included here. The support link also works without JavaScript. The count is GitHub's asset download count, not button clicks. API errors display an unavailable message or a labeled last checked count. The email joke never submits or stores the input.
 
-SUPPORT
-Set coffeeUrl in config.js to your public Buy Me a Coffee profile link. The support button is separate from the download and inactive until configured. Contributions are optional, not purchases or charitable donations.
+ASSETS AND MOBILE
+All 240 desktop frames, 240 optimized mobile frames, 12 full gallery renders and 12 thumbnails are included. Mobile uses two image elements, non-sticky layout and manual rotation plus scroll controls; gallery content is static HTML. The desktop canvas system is retained. The existing custom domain and release are not modified by this archive.
 
-DOWNLOAD COUNTER
-No fake client-side global count is shown. A true global count requires a server endpoint or download host analytics (e.g. count successful requests for the download file). No analytics/tracking service has been connected. Configure one before showing a public total.
+FINAL POLISH
+Desktop orbit now fits the available screen height, without overlapping the title or controls. Decoded frame cache reduced from up to 48 to at most 14, with at most three concurrent requests, no background sweep of all 240 frames, bounded retry and no new frame requests while the orbit is off-screen. Mobile retains the normal document flow, static stars, two image buffers and manual rotation. Gallery opens with a thumbnail while the full-size render loads. The release count uses a one-minute per-tab cache of real API responses. All 504 image assets are byte-identical to release 5.
 
-PRIVACY
-The email joke is client-side only. There is no form submission, local storage or network request containing input. On the third character, the value is cleared and the entire input is removed. The mobile warning does not prevent the actual download.
-
-ASSETS
-Only the supplied Releases.zip renders are used: all 240 sequential animation frames and all 12 gallery images. Transparent rotation frames are optimized to 1600 px wide WebP; galleries retain their original pixel dimensions in high-quality WebP, with separate thumbnails and metadata copied where available. Original source PNGs remain in your supplied archive. Procedural CSS stars and the vector brand symbol are decorative UI, not outside photos.
-
-STATS
-The geometry counts in the build story are earlier release-preparation estimates, explicitly labeled as such. Re-audit the final Blender package before updating final counts and compatibility.
+VALIDATION
+All 504 WebP images decoded and matched the prior ZIP byte for byte; local paths, IDs, anchors and JavaScript syntax checked. Chromium simulations at 1440x900, 1280x600, 390x844, 320x568 and 768x1024 passed orbit endpoint, gallery filter and dialog navigation, counter, support URL, download acknowledgment/email joke, correct download target and mobile warning checks. No horizontal document overflow or JS runtime errors in these runs. Static markup exposes the gallery and support link without JS. Tests used embedded representative frame assets, thumbnail gallery previews, mocked API responses and intercepted download navigation because URL navigation is restricted in the testing environment. Physical iPhone Safari, real network performance, full-size gallery loading over the network, live API, DNS, Stripe and actual file transfer are not verified. Geometry estimates and Blender version notes remain unchanged.
