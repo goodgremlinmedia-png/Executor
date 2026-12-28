@@ -5,3 +5,30 @@
 /* Final visual refinements: preserve the supplied render aspect ratio. */
 .hero-title h1{letter-spacing:-.055em}.gallery-item img{height:auto;aspect-ratio:4096/2160;object-fit:contain}.gallery-item figure{aspect-ratio:4096/2160}.feature-image img{object-fit:contain;aspect-ratio:4096/2160}.chapter-image img{object-fit:contain;aspect-ratio:4096/2160}
 @media(max-width:760px){.ship-viewport img,.ship-viewport canvas{width:min(calc(100svh - 302px),680px)}.hero-title h1{font-size:clamp(51px,13vw,86px);letter-spacing:-.065em}.hero-skip{bottom:87px}}
+
+/* Mobile Safari: stable sticky layout, visible information, scroll-controlled orbit. */
+@media(max-width:760px){.orbit-section{height:300vh;height:300svh}.orbit-stage{height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:0;overflow:hidden;isolation:auto}.hero-grid,.stars{z-index:0}.hero-top,.hero-title,.ship-viewport,.orbit-bottom{position:relative;z-index:1}.hero-top,.hero-title,.orbit-bottom{flex-shrink:0}.ship-viewport{min-height:0;overflow:visible}.ship-viewport img,.ship-viewport canvas{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);width:min(calc(100vh - 302px),680px);width:min(calc(100svh - 302px),680px);filter:none}.hero-skip{z-index:3}.stats,.tech-grid,.detail-note{visibility:visible;opacity:1}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div{min-width:0;overflow-wrap:anywhere}.orbit-bottom{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.orbit-section{height:330vh;height:330svh}}
+
+/* Mobile-safe orbit: static background, normal document flow, no canvas layer. */
+#mobileShip{display:none}
+.release-count{font:600 13px var(--mono)!important;color:var(--yellow)!important;margin:14px 0 5px;letter-spacing:.015em}
+@media (max-width:760px), (pointer:coarse){
+ html{scroll-behavior:auto;scroll-padding-top:72px}
+ .header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#090a0c}
+ .orbit-section{height:240vh;height:240svh;position:relative;background:var(--bg)}
+ .orbit-stage{position:-webkit-sticky;position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:0;overflow:visible;isolation:auto;z-index:auto;background:#090a0c url('assets/mobile-stars.svg') repeat;display:flex;flex-direction:column;padding:18px var(--gutter) 20px}
+ .stars,.hero-grid{display:none!important}
+ .ship-viewport{display:flex;align-items:center;justify-content:center;position:relative;min-height:0;flex:1;margin:5px 0;overflow:visible}
+ #shipPoster,#shipCanvas{display:none!important}
+ #mobileShip{display:block!important;position:static!important;transform:none!important;filter:none!important;max-width:100%;width:auto;height:100%;max-height:100%;object-fit:contain;visibility:visible!important}
+ .hero-top,.hero-title,.orbit-bottom{flex-shrink:0}
+ .hero-skip{bottom:85px;z-index:3}
+ main>.stats, main>.section, .footer{position:relative;z-index:1;visibility:visible;opacity:1;background-color:var(--bg);transform:none;contain:none}
+ main>.stats{background:#0e1013}
+ .stats,.tech-grid{display:grid;visibility:visible;opacity:1}
+ .release-card img{filter:none}
+ .download-visual .release-count{padding:0 0 10px}
+}
+@media (min-width:761px) and (pointer:coarse){.orbit-stage{top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px)}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce), (pointer:coarse) and (prefers-reduced-motion:reduce){.orbit-section{height:auto}.orbit-stage{position:relative;top:0}.scroll-hint{visibility:hidden}}
